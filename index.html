@@ -1,1 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>North East Motors | Electric Two-Wheelers | Tezpur, Assam</title>
+  <style>
+    :root {
+      --primary: #0d9488;
+      --primary-dark: #0f766e;
+      --primary-light: #14b8a6;
+      --accent: #f59e0b;
+      --accent-dark: #d97706;
+      --dark: #0f172a;
+      --gray-50: #f8fafc;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-400: #94a3b8;
+      --gray-600: #475569;
+      --gray-700: #334155;
+      --gray-900: #0f172a;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
+      --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1);
+      --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, sans-serif;
+      background: var(--gray-50);
+      color: var(--gray-700);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
 
+    /* Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 1rem 1.5rem;
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--dark);
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .logo-dot {
+      width: 10px;
+      height: 10px;
+      background: var(--primary);
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .nav-cta {
+      background: var(--dark);
+      color: white;
+      padding: 0.6rem 1.25rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .nav-cta:hover { background: var(--primary); transform: translateY(-1px); }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #0f766e 100%);
+      color: white;
+      padding: 6rem 1.5rem 5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(20, 184, 166, 0.3) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: -10%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.15) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-badge {
+      display: inline-block;
+      padding: 0.4rem 1rem;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      backdrop-filter: blur(10px);
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -1px;
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero p {
+      font-size: 1.15rem;
+      color: rgba(255, 255, 255, 0.85);
+      max-width: 600px;
+      margin: 0 auto 2.5rem;
+    }
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent);
+      color: var(--dark);
+      padding: 1rem 2rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: all 0.2s;
+      box-shadow: var(--shadow-lg);
+    }
+    .hero-cta:hover { background: var(--accent-dark); transform: translateY(-2px); }
+
+    /* Container + sections */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+    section { padding: 5rem 0; }
+    .section-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 3rem;
+    }
+    .section-tag {
+      display: inline-block;
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    .section-header h2 {
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 800;
+      color: var(--dark);
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .section-header p { font-size: 1.05rem; color: var(--gray-600); }
+
+    /* Products */
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+    .product-card {
+      background: white;
+      padding: 2rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--gray-200);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .product-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+    .product-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-xl); }
+    .product-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary-light), var(--primary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+      font-size: 1.75rem;
+    }
+    .product-card h3 { color: var(--dark); font-size: 1.2rem; font-weight: 700; margin-bottom: 0.75rem; }
+    .product-card p { color: var(--gray-600); font-size: 0.95rem; }
+
+    /* About / Features */
+    .about { background: var(--dark); color: white; }
+    .about .section-header h2 { color: white; }
+    .about .section-header p { color: rgba(255, 255, 255, 0.7); }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+    }
+    .feature {
+      padding: 2rem;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: var(--radius);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.3s;
+    }
+    .feature:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(20, 184, 166, 0.3); }
+    .feature-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .feature h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .feature p { color: rgba(255, 255, 255, 0.7); font-size: 0.95rem; }
+
+    /* Contact grid */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .store-info-card, .form-card {
+      background: white;
+      padding: 2.5rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--gray-200);
+    }
+    .info-item { display: flex; gap: 1rem; margin-bottom: 1.75rem; }
+    .info-item:last-child { margin-bottom: 0; }
+    .info-icon {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      background: var(--gray-100);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+    }
+    .info-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--gray-400);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.25rem;
+    }
+    .info-value { color: var(--dark); font-weight: 600; font-size: 1rem; }
+    .info-value.hours { color: var(--primary); }
+    .map-btn {
+      display: inline-block;
+      margin-top: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      background: var(--dark);
+      color: white;
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .map-btn:hover { background: var(--primary); }
+
+    /* Form */
+    .form-card h3 { color: var(--dark); font-size: 1.5rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .form-card > p { color: var(--gray-600); margin-bottom: 2rem; font-size: 0.95rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { margin-bottom: 1.25rem; }
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--gray-700);
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 0.875rem 1rem;
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--gray-900);
+      transition: all 0.2s;
+      background: var(--gray-50);
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: white;
+      box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.1);
+    }
+    textarea { resize: vertical; min-height: 90px; }
+    button[type="submit"] {
+      width: 100%;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      border: none;
+      padding: 1rem 2rem;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: var(--shadow-md);
+    }
+    button[type="submit"]:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: rgba(255, 255, 255, 0.7);
+      padding: 3rem 1.5rem 2rem;
+      text-align: center;
+    }
+    .footer-inner { max-width: 1200px; margin: 0 auto; }
+    .footer-logo { color: white; font-size: 1.25rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .footer-inner p { font-size: 0.9rem; color: rgba(255, 255, 255, 0.5); margin-top: 1rem; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .form-row { grid-template-columns: 1fr; }
+      .hero { padding: 4rem 1.5rem 3.5rem; }
+      section { padding: 3.5rem 0; }
+      .store-info-card, .form-card { padding: 1.75rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <div class="logo">
+        <span class="logo-dot"></span>
+        North East Motors
+      </div>
+      <a href="#enquiry" class="nav-cta">Book Test Ride</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-content">
+      <span class="hero-badge">⚡ Electric Two-Wheeler Dealer</span>
+      <h1>Ride the Future with <span>Electric</span></h1>
+      <p>Tezpur's trusted destination for electric bikes and scooters. Zero emissions, low running costs, and unbeatable value.</p>
+      <a href="#enquiry" class="hero-cta">
+        Book a Test Ride
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <div class="container">
+    <section>
+      <div class="section-header">
+        <span class="section-tag">Our Range</span>
+        <h2>Everything You Need to Go Electric</h2>
+        <p>From high-range commuters to city scooters and accessories, we have you covered.</p>
+      </div>
+      <div class="products">
+        <div class="product-card">
+          <div class="product-icon">🏍️</div>
+          <h3>Electric Bikes</h3>
+          <p>High-range commuter and cargo e-bikes designed for daily use.</p>
+        </div>
+        <div class="product-card">
+          <div class="product-icon">🛵</div>
+          <h3>Electric Scooters</h3>
+          <p>Compact, low-maintenance scooters perfect for city riding.</p>
+        </div>
+        <div class="product-card">
+          <div class="product-icon">🔋</div>
+          <h3>Battery &amp; Charging</h3>
+          <p>Replacement batteries, fast chargers, and home charging solutions.</p>
+        </div>
+        <div class="product-card">
+          <div class="product-icon">🪖</div>
+          <h3>Accessories</h3>
+          <p>Helmets, locks, seat covers, and custom paint jobs for your ride.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" style="color: var(--accent);">Why Choose Us</span>
+        <h2>Built for Trust. Backed by Service.</h2>
+        <p>We're not just selling e-vehicles — we're building a cleaner way to travel in Assam.</p>
+      </div>
+      <div class="features">
+        <div class="feature">
+          <div class="feature-icon">🛡️</div>
+          <h3>Warranty Backed</h3>
+          <p>Every vehicle comes with manufacturer warranty and genuine parts.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">💳</div>
+          <h3>EMI Options</h3>
+          <p>Flexible financing plans to make your electric ride affordable.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">🔧</div>
+          <h3>Service Support</h3>
+          <p>Reliable after-sales service and maintenance right here in Tezpur.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">🌱</div>
+          <h3>Zero Emissions</h3>
+          <p>Ride clean, save on fuel, and do your part for the planet.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section id="enquiry">
+      <div class="section-header">
+        <span class="section-tag">Get in Touch</span>
+        <h2>Visit Us or Send an Enquiry</h2>
+        <p>Book a test ride, ask about a model, or enquire about dealer partnerships.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="store-info-card">
+          <div class="info-item">
+            <div class="info-icon">📍</div>
+            <div>
+              <div class="info-label">Address</div>
+              <div class="info-value">Tezpur, Assam 784001</div>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">🕐</div>
+            <div>
+              <div class="info-label">Hours</div>
+              <div class="info-value hours">Mon – Sat: 10:00 AM – 7:30 PM<br>Sunday: Closed</div>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">📞</div>
+            <div>
+              <div class="info-label">Contact</div>
+              <div class="info-value">+91 86386 28911</div>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">🗺️</div>
+            <div>
+              <div class="info-label">Directions</div>
+              <a href="https://www.google.com/maps/place/North+East+Motors+E-Two+Wheeler+Dealer/@26.7483667,93.1515193,15z" target="_blank" class="map-btn">View on Google Maps →</a>
+            </div>
+          </div>
+        </div>
+
+        <form id="enquiryForm" class="form-card">
+          <h3>Send an Enquiry</h3>
+          <p>We'll get back to you on WhatsApp within a few hours.</p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" name="name" placeholder="Your full name" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="+91" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="city">City / Area</label>
+              <input type="text" id="city" name="city" placeholder="e.g. Tezpur" required>
+            </div>
+            <div class="form-group">
+              <label for="model">Model Interested</label>
+              <input type="text" id="model" name="model" placeholder="e.g. Ola S1">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="type">Enquiry Type</label>
+            <select id="type" name="type">
+              <option value="">Select an option...</option>
+              <option value="test-ride">Book Test Ride</option>
+              <option value="purchase">Purchase / Price</option>
+              <option value="dealer">Dealer / Bulk Enquiry</option>
+              <option value="service">Service / Maintenance</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="details">Additional Details</label>
+            <textarea id="details" name="details" placeholder="Tell us about range, EMI, or availability questions..."></textarea>
+          </div>
+
+          <button type="submit">Send Enquiry on WhatsApp</button>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">North East Motors</div>
+      <p>Electric Two-Wheeler Dealer · Tezpur, Assam</p>
+      <p>© 2025 North East Motors. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('enquiryForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const phone = document.getElementById('phone').value;
+      const city = document.getElementById('city').value;
+      const model = document.getElementById('model').value || 'Not specified';
+      const type = document.getElementById('type').value || 'Not specified';
+      const details = document.getElementById('details').value || 'No additional details';
+
+      const message = encodeURIComponent(
+        `New Enquiry for North East Motors:\n\n` +
+        `Name: ${name}\n` +
+        `Phone: ${phone}\n` +
+        `City: ${city}\n` +
+        `Model: ${model}\n` +
+        `Type: ${type}\n` +
+        `Details: ${details}`
+      );
+      window.open(`https://wa.me/918638628911?text=${message}`, '_blank');
+    });
+  </script>
+</body>
+</html>
